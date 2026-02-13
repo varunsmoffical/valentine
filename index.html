@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+
+body{
+  min-height:100vh;
+  background:#ffe6ec;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+.card{
+  background:#ffc0cb;
+  width:90%;
+  max-width:720px;
+  padding:30px 20px 40px;
+  border-radius:30px;
+  text-align:center;
+  position:relative;
+}
+
+.hidden{display:none}
+
+h1{
+  font-family:"Playfair Display", serif;
+  color:#4a1c2d;
+  margin-bottom:10px;
+  font-size:36px;
+}
+
+p{
+  color:#6b2b3a;
+  font-size:14px;
+  margin-bottom:20px;
+}
+
+img.sticker{
+  width:130px;
+  margin-bottom:15px;
+}
+
+button{
+  border:none;
+  padding:14px 36px;
+  border-radius:50px;
+  font-size:15px;
+  cursor:pointer;
+  transition:all 0.4s ease;
+}
+
+.yes{
+  background:red;
+  color:white;
+  box-shadow:0 6px 0 #b30000;
+}
+
+.no{
+  background:#4a6cff;
+  color:white;
+}
+
+.back{
+  background:#ff6f9c;
+  color:white;
+  margin-top:20px;
+}
+
+/* keep buttons stable */
+.btn-row{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  position:relative;
+  margin-top:10px;
+}
+
+#noBtn{
+  transition:transform 0.35s ease;
+}
+
+/* hearts */
+.heart{
+  position:fixed;
+  top:-10px;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh);opacity:0}
+}
+
+/* gifts (FORCE SAME ROW) */
+.gifts{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  flex-wrap:nowrap;
+  margin-top:20px;
+}
+
+@media(max-width:600px){
+  .gifts{
+    flex-wrap:wrap;
+  }
+}
+
+.gift{
+  background:#ffe6ec;
+  padding:18px;
+  border-radius:18px;
+  width:160px;
+  cursor:pointer;
+  text-align:center;
+  transition:0.3s;
+}
+
+.gift:hover{
+  transform:scale(1.05);
+}
+
+.gift img{
+  width:70px;
+  height:70px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+.gift p{
+  margin:0;
+  font-size:15px;
+  font-family:"Playfair Display", serif;
+  color:#4a1c2d;
+}
+
+/* quiz */
+.quiz-box{
+  background:#ffd6e1;
+  padding:20px;
+  border-radius:20px;
+  margin-top:15px;
+}
+
+.option{
+  background:white;
+  padding:12px;
+  border-radius:12px;
+  margin:10px 0;
+  cursor:pointer;
+}
+
+.error{
+  color:red;
+  font-size:12px;
+  margin:6px 0;
+}
+
+/* message box after quiz */
+.message-box{
+  background:#ffe6ec;
+  padding:18px;
+  border-radius:18px;
+  margin-top:15px;
+}
+
+.message-box p{
+  margin:0;
+  font-size:15px;
+  line-height:1.5;
+  color:#6b2b3a;
+}
+
+video.sticker{
+  width:180px;
+  height:180px;
+  object-fit:contain;
+  background:transparent;
+}
+
+/* letter */
+.letter{
+  background:#fff3d6;
+  padding:22px;
+  border-radius:12px;
+  text-align:left;
+  width:85%;
+  margin:20px auto;
+  box-shadow:0 8px 18px rgba(0,0,0,0.12);
+}
+
+.letter p{
+  margin:0;
+  font-size:14px;
+  line-height:1.7;
+  color:#3a2b2f;
+}
+
+/* ---------------- POLAROIDS ---------------- */
+
+.photo-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:20px;
+  justify-items:center;
+}
+
+/* shake animation */
+@keyframes shake {
+  0%{transform:rotate(0deg)}
+  25%{transform:rotate(1deg)}
+  50%{transform:rotate(-1deg)}
+  75%{transform:rotate(1deg)}
+  100%{transform:rotate(0deg)}
+}
+
+.polaroid{
+  background:#fff3d6;
+  padding:10px 10px 18px;
+  border-radius:0px;
+  box-shadow:0 6px 12px rgba(0,0,0,0.15);
+  cursor:pointer;
+  transition:transform 0.35s ease, box-shadow 0.35s ease;
+  width:190px;
+}
+
+.polaroid:hover{
+  animation:shake 0.35s ease;
+}
+
+.polaroid img{
+  width:100%;
+  height:95px;
+  object-fit:cover;
+  border-radius:0px;
+}
+
+.polaroid video{
+  width:100%;
+  height:95px;
+  object-fit:cover;
+  border-radius:0px;
+  display:block;
+}
+
+.polaroid p{
+  font-size:13px;
+  margin-top:10px;
+  margin-bottom:0;
+  font-family:"Playfair Display", serif;
+  color:#444;
+}
+
+/* zoomed (BIGGER NOW) */
+.polaroid.active{
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(1.6);
+  z-index:9999;
+  box-shadow:0 20px 40px rgba(0,0,0,0.35);
+  animation:none;
+}
+
+/* IMPORTANT: keep original space visible */
+.polaroid.placeholder{
+  visibility:hidden;
+}
+
+/* overlay */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  z-index:9998;
+}
+
+/* Always keep 3 in row even in mobile */
+@media(max-width:768px){
+  .photo-grid{
+    grid-template-columns:repeat(3, 1fr);
+  }
+  .polaroid{
+    width:150px;
+  }
+  .polaroid img{
+    height:85px;
+  }
+}
+
+/* -------- FINAL VIDEO PAGE -------- */
+.reel-video{
+  width:230px;
+  height:410px;
+  border-radius:18px;
+  object-fit:cover;
+  margin-top:15px;
+  box-shadow:0 10px 20px rgba(0,0,0,0.18);
+}
+
+.final-text{
+  margin-top:15px;
+  font-size:14px;
+  line-height:1.6;
+  color:#6b2b3a;
+  padding:0 10px;
+}
+
+.final-buttons{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+}
+
+.back-btn{
+  background:#ff6f9c;
+  color:white;
+  padding:12px 28px;
+  border-radius:50px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.home-btn{
+  background:#8FD3FF;
+  color:white;
+  padding:12px 28px;
+  border-radius:50px;
+  font-size:14px;
+  cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="musics/1-music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+<!-- PASSWORD PAGE -->
+<div id="passwordPage">
+  <h1>Enter Password🔐</h1>
+  <p>This page is only for you❤️</p>
+
+  <input id="passInput" type="password" placeholder="Enter password"
+  style="padding:12px; width:30%; border-radius:12px; border:none; outline:none; font-size:15px; margin-top:10px;">
+
+
+  <button class="yes" style="margin-top:15px;" onclick="checkPassword()">Unlock</button>
+
+  <p id="passError" style="color:red; margin-top:10px; display:none;">Wrong password, Try again!</p>
+</div>
+
+<!-- ASK -->
+<div id="askPage" class="hidden">
+  <!-- CHANGED TO LOCAL IMAGE -->
+  <img class="sticker" src="images/1-sticker.jpeg">
+
+  <h1 id="askTitle">Will you be mine 🥺?</h1>
+  <p>Nee ilatha my life is like salt ilatha kanji. So you'd better choose yes to make my life colourful. Meanwhile NO button be like "Nokkanda unnii... enna pidikkan pattula😏</p>
+
+  <div class="btn-row">
+    <button class="yes" id="yesBtn" onclick="yesClick()">YES</button>
+    <button class="no" id="noBtn">NO</button>
+  </div>
+</div>
+
+<!-- VALENTINE -->
+<div id="valentinePage" class="hidden">
+  <img class="sticker" src="images/2-sticker.gif">
+  <h1 style="white-space:nowrap;">Happy Valentine's Day Baby! 💍</h1>
+  <p>Every second with you is a celebration. You are the spark that makes my world so much brighter! I promise I'll be with you till my last breath, loving you more with every heartbeat. <br>Happy Valentine's day shuttuu...🥰</p>
+  <button class="yes" onclick="showGifts()">Gifts for my shuttu</button>
+</div>
+
+<!-- SOMETHING FOR YOU -->
+<div id="giftsPage" class="hidden">
+  <h1>Something for You</h1>
+
+  <div class="gifts">
+    <div class="gift" onclick="openQuiz()">
+      <img class="sticker" src="images/3-sticker.gif">
+      <p>Gift 1</p>
+    </div>
+
+    <div class="gift" onclick="openLetter()">
+      <img class="sticker" src="images/4-sticker.gif">
+      <p>Gift 2</p>
+    </div>
+
+    <div class="gift" onclick="openGift3()">
+      <img class="sticker" src="images/5-sticker.gif">
+      <p>Gift 3</p>
+    </div>
+  </div>
+
+  <button class="yes" style="margin-top:25px;" onclick="openFinalPage()">Next</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quizPage" class="hidden"></div>
+
+<!-- LETTER -->
+<div id="letterPage" class="hidden"></div>
+
+<!-- GIFT 3 -->
+<div id="gift3Page" class="hidden">
+  <h1>Look at this cutie 😭</h1>
+
+  <div class="photo-grid">
+    <div class="polaroid" onclick="openPolaroid(this)">
+      <img class="sticker" src="images/6-sticker.jpg"><p>First photo of us 🥹</p>
+    </div>
+    <div class="polaroid" onclick="openPolaroid(this)">
+      <video src="videos/2-video.mp4" muted autoplay loop playsinline></video><p>Temple date 🦢</p>
+    </div>
+    <div class="polaroid" onclick="openPolaroid(this)">
+      <img class="sticker" src="images/7-sticker.jpeg"><p>First date 🥰</p>
+    </div>
+    <div class="polaroid" onclick="openPolaroid(this)">
+      <img class="sticker" src="images/8-sticker.jpg"><p>Too cute 😭</p>
+    </div>
+    <div class="polaroid" onclick="openPolaroid(this)">
+      <video src="videos/3-video.mp4" muted autoplay loop playsinline></video><p>Always mine 😘</p>
+    </div>
+    <div class="polaroid" onclick="openPolaroid(this)">
+      <img class="sticker" src="images/9-sticker.jpg"><p>My favorite 💖</p>
+    </div>
+  </div>
+</div>
+
+<!-- FINAL VIDEO PAGE -->
+<div id="finalPage" class="hidden">
+  <h1>I Love You So Much ❤️</h1>
+
+  <!-- IMPORTANT: Put your video in videos folder and name it reel.mp4 -->
+  <video class="reel-video" id="finalVideo" src="videos/4-video.mp4" autoplay loop muted playsinline></video>
+
+<audio id="finalMusic" loop>
+    <source src="musics/2-music.mp3" type="audio/mpeg">
+  </audio>
+
+<p class="final-text">
+  You are the best thing that ever happened to me.  
+  Thank you for always being with me, loving me, and making my life beautiful.  
+  I want you forever ❤️🥺
+</p>
+
+ <div class="final-buttons">
+  <button class="back-btn" onclick="backToGifts()">Back</button>
+  <button class="home-btn" onclick="goHome()">Home</button>
+</div>
+</div>
+
+<button id="backBtn" class="back hidden" onclick="backToGifts()">← Back</button>
+
+</div>
+
+<div id="overlay" class="overlay hidden" onclick="closePolaroid()"></div>
+
+<script>
+
+function checkPassword(){
+  let input = document.getElementById("passInput").value;
+  let error = document.getElementById("passError");
+
+  if(input === "29042004"){
+
+    // hide password page
+    document.getElementById("passwordPage").classList.add("hidden");
+    askPage.classList.remove("hidden");
+
+    // START BACKGROUND MUSIC AFTER UNLOCK
+    let music = document.getElementById("bgMusic");
+    music.currentTime = 0;
+    music.play().catch(()=>{});
+
+  }else{
+    error.style.display = "block";
+  }
+}
+
+
+const passwordPage = document.getElementById("passwordPage");
+const askPage = document.getElementById("askPage");
+const valentinePage = document.getElementById("valentinePage");
+const giftsPage = document.getElementById("giftsPage");
+const quizPage = document.getElementById("quizPage");
+const letterPage = document.getElementById("letterPage");
+const gift3Page = document.getElementById("gift3Page");
+const finalPage = document.getElementById("finalPage");
+const backBtn = document.getElementById("backBtn");
+const overlay = document.getElementById("overlay");
+const noBtn = document.getElementById("noBtn"); 
+
+let qIndex=0, activePolaroid=null, placeholderPolaroid=null;
+
+const quizData=[
+ {q:"Who is the most beautiful girl in the world? 👸🏻",a:["Aishwarya rai","Chinnu","Alia bhatt"],c:1},
+ {q:"When did we both officially say 'YES'? 👩‍❤️‍👨",a:["26th june 2024","27 june 2024","28 june 2024"],c:1},
+ {q:"What made me fall in love with you? 💘",a:["Eyes","Smile","Hair"],c:0},
+ {q:"Which football club do I support the most? ⚽️",a:["Argentina","Real madrid","Barcelona"],c:2},
+ {q:"How much do I love you? 🥹",a:["90% ❤️","50% ❤️","kakkatholayiram ❤️"],c:2}
+];
+
+function startBgMusic(){
+  let music = document.getElementById("bgMusic");
+  if(music){
+    music.play().catch(()=>{});
+  }
+}
+
+function stopBgMusic(){
+  let music = document.getElementById("bgMusic");
+  if(music){
+    music.pause();
+    music.currentTime = 0;
+  }
+}
+
+function hideAll(){
+  passwordPage.classList.add("hidden");
+  askPage.classList.add("hidden");
+  valentinePage.classList.add("hidden");
+  giftsPage.classList.add("hidden");
+  quizPage.classList.add("hidden");
+  letterPage.classList.add("hidden");
+  gift3Page.classList.add("hidden");
+  finalPage.classList.add("hidden");
+  backBtn.classList.add("hidden");
+
+  // STOP FINAL VIDEO AUDIO WHEN LEAVING PAGE
+    let vid = document.getElementById("finalVideo");
+  if(vid){
+    vid.pause();
+    vid.currentTime = 0;
+  }
+
+  let music = document.getElementById("finalMusic");
+  if(music){
+    music.pause();
+    music.currentTime = 0;
+  }
+}
+
+function yesClick(){
+  startBgMusic();  // music already playing, no issue
+
+  hideAll();
+  valentinePage.classList.remove("hidden");
+}
+
+function showGifts(){
+  hideAll();
+  giftsPage.classList.remove("hidden");
+}
+
+function backToGifts(){
+  hideAll();
+  giftsPage.classList.remove("hidden");
+}
+
+function openFinalPage(){
+  stopBgMusic();
+
+  hideAll();
+  finalPage.classList.remove("hidden");
+
+  let vid = document.getElementById("finalVideo");
+  vid.currentTime = 0;
+  vid.play();
+
+  let music = document.getElementById("finalMusic");
+  music.currentTime = 0;
+  music.play().catch(()=>{});
+}
+
+function openQuiz(){
+  hideAll();
+  quizPage.classList.remove("hidden");
+  backBtn.classList.remove("hidden");
+  qIndex=0;
+  renderQ();
+}
+
+function renderQ(){
+  let q=quizData[qIndex];
+  quizPage.innerHTML=`
+    <h1>Quiz for you 😁</h1>
+
+    <div class="quiz-box">
+      <p>${q.q}</p>
+      ${q.a.map((o,i)=>`<div class="option" onclick="check(${i})">${o}</div>`).join("")}
+      <div id="err" class="error hidden">oohho, thettichale pattii..😤</div>
+    </div>`;
+}
+
+function check(i){
+  if(i===quizData[qIndex].c){
+    qIndex++;
+    if(qIndex<quizData.length) renderQ();
+    else{
+      quizPage.innerHTML = `
+        <h1>Yay! you passed the test🥳</h1>
+
+        <div class="message-box">
+         <video class="sticker" src="videos/1-video.mp4?v=2" autoplay loop muted playsinline></video>
+
+          <p>You really love me. Here's your prize</p>
+          <p>Endless kisses and hugs for you😘🫂 </p>
+        </div>
+      `;
+    }
+  }else{
+    document.getElementById("err").classList.remove("hidden");
+  }
+}
+
+function openLetter(){
+  hideAll();
+  letterPage.classList.remove("hidden");
+  backBtn.classList.remove("hidden");
+
+  letterPage.innerHTML=`
+    <h1>A Letter For You 🥺</h1>
+
+    <div class="letter">
+      <p>
+        Dear Meenamma,<br><br>
+        Thank you for being my person. I want to hold your hand through every season of life.You are my home. You are my everything, and I love you so so much.Be the same as you are and don’t be sorry for irritating me😭💖. No one can replace you from my heart, you will always be my no.1👸🏻<br>
+No matter what happens, I promise I won't leave you. I'll hold your hand and be with you always, till my last breath. I really miss you chinnuoo..🥹. Ente sundhari mol ah tto..😘🫂<br><br>
+
+        Forever yours<br>Kuttu❤️
+      </p>
+    </div>
+  `;
+}
+
+function openGift3(){
+  hideAll();
+  gift3Page.classList.remove("hidden");
+  backBtn.classList.remove("hidden");
+}
+
+/* UPDATED POLAROID: if already active, do nothing */
+function openPolaroid(el){
+  if(el.classList.contains("active")) return;
+
+  activePolaroid=el;
+
+  placeholderPolaroid = document.createElement("div");
+  placeholderPolaroid.className = "polaroid placeholder";
+  placeholderPolaroid.style.width = el.offsetWidth + "px";
+  placeholderPolaroid.style.height = el.offsetHeight + "px";
+
+  el.parentNode.insertBefore(placeholderPolaroid, el);
+
+  el.classList.add("active");
+  overlay.classList.remove("hidden");
+}
+
+function closePolaroid(){
+  if(activePolaroid) activePolaroid.classList.remove("active");
+  activePolaroid=null;
+  overlay.classList.add("hidden");
+
+  if(placeholderPolaroid){
+    placeholderPolaroid.remove();
+    placeholderPolaroid=null;
+  }
+ }
+function goHome(){
+  hideAll();
+  askPage.classList.remove("hidden");
+
+  startBgMusic();   // ✅ start first music again
+
+  noMoveX = 0;
+  noMoveY = 0;
+  noBtn.style.transform = "translate(0px, 0px)";
+}
+
+/* SMOOTH MOVING NO BUTTON */
+let noMoveX = 0;
+let noMoveY = 0;
+
+function moveNoBtn(){
+  let x = (Math.random() * 200) - 100;
+  let y = (Math.random() * 120) - 60;
+
+  noMoveX += x;
+  noMoveY += y;
+
+  noMoveX = Math.max(-160, Math.min(160, noMoveX));
+  noMoveY = Math.max(-80, Math.min(80, noMoveY));
+
+  noBtn.style.transform = `translate(${noMoveX}px, ${noMoveY}px)`;
+}
+
+noBtn.addEventListener("mouseover", moveNoBtn);
+noBtn.addEventListener("touchstart", moveNoBtn);
+
+/* hearts falling */
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💗";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=6+Math.random()*4+"s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+},500);
+
+window.onload = function(){
+  hideAll();
+  passwordPage.classList.remove("hidden");
+};
+
+</script>
+
+</body>
+</html>
